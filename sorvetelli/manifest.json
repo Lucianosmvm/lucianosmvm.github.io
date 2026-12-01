@@ -1,0 +1,9 @@
+{
+  "name": "Sorvetelli",
+  "short_name": "Sorvetelli",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff8f0",
+  "theme_color": "#ed3237",
+  "icons": [{ "src": "img/icone.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}

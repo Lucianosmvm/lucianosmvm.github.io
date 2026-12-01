@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ed3237">
+<meta name="robots" content="noindex">
+<title>Sorvetelli – Administração</title>
+<link rel="icon" href="img/icone.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="barra-admin">
+    <h1>🍦 Sorvetelli · Admin</h1>
+    <a href="./" target="_blank">Ver site ↗</a>
+    <button id="sair" class="oculto">Sair</button>
+  </div>
+
+  <div class="painel">
+    <!-- ======= Configuração ======= -->
+    <section id="tela-config" class="caixa oculto">
+      <h2>🔑 Conectar ao GitHub</h2>
+      <p class="ajuda">Só precisa fazer isto uma vez em cada aparelho (celular, PC). O token fica salvo apenas neste navegador.</p>
+
+      <label for="cfg-token">Token do GitHub</label>
+      <input id="cfg-token" type="password" placeholder="github_pat_..." autocomplete="off">
+      <p class="ajuda">
+        Não tem um? <a id="link-token" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">Criar token aqui</a>
+        → em <b>Repository access</b> escolha <i>Only select repositories</i> e marque este repositório
+        → em <b>Permissions › Contents</b> escolha <i>Read and write</i> → <b>Generate token</b> e cole acima.
+      </p>
+
+      <details id="det-avancado">
+        <summary style="margin-top:14px;cursor:pointer;color:var(--suave)">Repositório (detectado automaticamente)</summary>
+        <div class="linha">
+          <div><label for="cfg-dono">Usuário / organização</label><input id="cfg-dono" type="text" autocapitalize="off"></div>
+          <div><label for="cfg-repo">Repositório</label><input id="cfg-repo" type="text" autocapitalize="off"></div>
+        </div>
+        <div class="linha">
+          <div><label for="cfg-pasta">Pasta dentro do repositório</label><input id="cfg-pasta" type="text" autocapitalize="off" placeholder="(vazio = raiz)"></div>
+          <div><label for="cfg-branch">Branch</label><input id="cfg-branch" type="text" value="main" autocapitalize="off"></div>
+        </div>
+      </details>
+
+      <div class="acoes"><button id="cfg-salvar" class="btn">Conectar</button></div>
+    </section>
+
+    <!-- ======= Lista de produtos ======= -->
+    <section id="tela-lista" class="oculto">
+      <div class="acoes" style="margin-top:0;margin-bottom:6px">
+        <button id="novo" class="btn">＋ Novo produto</button>
+        <button id="recarregar" class="btn sec">↻ Atualizar</button>
+      </div>
+      <input id="filtro" type="search" placeholder="🔍 Buscar..." style="margin:10px 0;width:100%;padding:11px 14px;border-radius:999px;border:1px solid #e2cccc">
+      <div id="lista" class="lista-admin"><p class="vazio">Carregando...</p></div>
+      <p class="ajuda" style="text-align:center;color:var(--suave);font-size:.8rem;margin-top:18px">
+        Depois de salvar, o site público leva cerca de 1 minuto para mostrar a mudança.
+      </p>
+    </section>
+  </div>
+
+  <!-- ======= Formulário (modal) ======= -->
+  <div id="modal" class="modal-fundo">
+    <form id="form" class="modal" autocomplete="off">
+      <h2 id="form-titulo">Novo produto</h2>
+      <label for="f-nome">Nome *</label>
+      <input id="f-nome" type="text" required>
+
+      <div class="linha">
+        <div>
+          <label for="f-cat">Categoria *</label>
+          <input id="f-cat" type="text" list="lista-cats" required placeholder="Escolha ou digite uma nova">
+          <datalist id="lista-cats"></datalist>
+        </div>
+        <div>
+          <label for="f-preco">Preço (R$)</label>
+          <input id="f-preco" type="text" inputmode="decimal" placeholder="Ex: 12,90 (vazio = consulte)">
+        </div>
+      </div>
+
+      <label for="f-desc">Descrição / tamanho / sabores</label>
+      <textarea id="f-desc" placeholder="Ex: 80g · Pote 1L · Sabores: ..."></textarea>
+
+      <label>Foto</label>
+      <input id="f-foto" type="file" accept="image/*">
+      <div class="preview-img" id="f-preview">🍦</div>
+      <button type="button" id="f-tirar-foto" class="btn sec oculto" style="margin-top:8px;padding:8px 12px;font-size:.85rem">Remover foto</button>
+
+      <div class="acoes">
+        <button type="submit" id="f-salvar" class="btn">Salvar e publicar</button>
+        <button type="button" id="f-cancelar" class="btn sec">Cancelar</button>
+        <button type="button" id="f-excluir" class="btn perigo oculto">Excluir</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="aviso" class="aviso"></div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
