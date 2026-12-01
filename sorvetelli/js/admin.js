@@ -149,10 +149,11 @@
         (!t || (p.nome + " " + (p.descricao || "")).toLowerCase().includes(t)));
       if (!itens.length) return "";
       return `<div class="cat-admin">${esc(c)}</div>` + itens.map(p => `
-        <div class="item">
+        <div class="item ${p.esgotado ? "esgotado" : ""}">
           <div class="mini">${p.imagem ? `<img src="${esc(urlImagem(p))}" alt="">` : "🍦"}</div>
-          <div class="txt"><b>${esc(p.nome)}</b><small>${p.preco != null ? moeda(p.preco) : "Consulte"}${p.descricao ? " · " + esc(p.descricao) : ""}</small></div>
+          <div class="txt"><b>${esc(p.nome)}${p.esgotado ? '<span class="selo">ESGOTADO</span>' : ""}</b><small>${p.preco != null ? moeda(p.preco) : "Consulte"}${p.descricao ? " · " + esc(p.descricao) : ""}</small></div>
           <div class="bts">
+            <button data-esgotar="${esc(p.id)}" title="${p.esgotado ? "Voltar a vender" : "Marcar como esgotado"}">${p.esgotado ? "✅" : "🚫"}</button>
             <button data-editar="${esc(p.id)}" title="Editar">✏️</button>
             <button data-excluir="${esc(p.id)}" title="Excluir">🗑️</button>
           </div>
@@ -167,7 +168,8 @@
     try { await carregar(); desenharLista(); aviso("Lista atualizada"); } catch (e) { aviso(e.message, true); }
   };
   $("lista").onclick = e => {
-    const ed = e.target.closest("[data-editar]"), ex = e.target.closest("[data-excluir]");
+    const ed = e.target.closest("[data-editar]"), ex = e.target.closest("[data-excluir]"), eg = e.target.closest("[data-esgotar]");
+    if (eg) alternarEsgotado(dados.produtos.find(p => p.id === eg.dataset.esgotar));
     if (ed) abrirForm(dados.produtos.find(p => p.id === ed.dataset.editar));
     if (ex) excluir(dados.produtos.find(p => p.id === ex.dataset.excluir));
   };
@@ -183,6 +185,7 @@
     $("f-preco").value = p?.preco != null ? String(p.preco).replace(".", ",") : "";
     $("f-desc").value = p?.descricao || "";
     $("f-cartaz").value = p ? (p.cartaz ?? "picoles") : "picoles";
+    $("f-esgotado").checked = !!p?.esgotado;
     $("f-foto").value = "";
     mostrarPreview(p?.imagem ? urlImagem(p) : null);
     $("f-excluir").classList.toggle("oculto", !p);
@@ -241,6 +244,7 @@
       }
 
       const prod = { id, nome, categoria, descricao, preco, imagem, cartaz: $("f-cartaz").value };
+      if ($("f-esgotado").checked) prod.esgotado = true;
       await salvarDados(d => {
         const i = d.produtos.findIndex(p => p.id === id);
         if (i >= 0) d.produtos[i] = prod; else d.produtos.push(prod);
@@ -264,6 +268,44 @@
       desenharLista(); aviso("Excluído ✔");
     } catch (err) { aviso("Erro: " + err.message, true); }
   }
+
+  async function alternarEsgotado(p) {
+    if (!p) return;
+    const novo = !p.esgotado;
+    aviso(novo ? "Marcando como esgotado..." : "Voltando a vender...");
+    try {
+      await salvarDados(d => {
+        const x = d.produtos.find(y => y.id === p.id);
+        if (x) { if (novo) x.esgotado = true; else delete x.esgotado; }
+      }, (novo ? "Esgotado: " : "Disponível: ") + p.nome);
+      desenharLista(); aviso(novo ? "Esgotado ✔ Some do site em ~1 minuto" : "Disponível ✔ Volta ao site em ~1 minuto");
+    } catch (err) { aviso("Erro: " + err.message, true); }
+  }
+
+  // ---------- dados da loja ----------
+  $("btn-loja").onclick = () => {
+    const l = dados.loja || {};
+    $("l-whats").value = l.whatsapp || ""; $("l-end").value = l.endereco || "";
+    $("l-hora").value = l.horario || ""; $("l-insta").value = l.instagram || "";
+    $("modal-loja").classList.add("aberto");
+  };
+  const fecharLoja = () => $("modal-loja").classList.remove("aberto");
+  $("l-cancelar").onclick = fecharLoja;
+  $("modal-loja").onclick = e => { if (e.target === $("modal-loja")) fecharLoja(); };
+  $("form-loja").onsubmit = async e => {
+    e.preventDefault();
+    const w = $("l-whats").value.trim();
+    const dig = w.replace(/\D/g, "");
+    if (w && (dig.length < 10 || dig.length > 13)) return aviso("WhatsApp inválido. Use DDD + número, ex: (51) 99999-9999", true);
+    const b = $("l-salvar"); b.disabled = true; b.textContent = "Publicando...";
+    try {
+      await salvarDados(d => {
+        d.loja = { ...(d.loja || {}), whatsapp: w, endereco: $("l-end").value.trim(), horario: $("l-hora").value.trim(), instagram: $("l-insta").value.trim() };
+      }, "Atualiza dados da loja");
+      fecharLoja(); aviso("Publicado ✔ O site atualiza em ~1 minuto");
+    } catch (err) { aviso("Erro: " + err.message, true); }
+    b.disabled = false; b.textContent = "Salvar e publicar";
+  };
 
   // ---------- avisos ----------
   let tAviso;

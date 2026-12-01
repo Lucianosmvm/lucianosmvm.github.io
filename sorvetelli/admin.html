@@ -50,7 +50,8 @@
     <section id="tela-lista" class="oculto">
       <div class="acoes" style="margin-top:0;margin-bottom:6px">
         <button id="novo" class="btn">＋ Novo produto</button>
-        <button id="recarregar" class="btn sec">↻ Atualizar</button>
+        <button id="btn-loja" class="btn sec">🏪 Dados da loja</button>
+        <button id="recarregar" class="btn sec">↻</button>
       </div>
       <input id="filtro" type="search" placeholder="🔍 Buscar..." style="margin:10px 0;width:100%;padding:11px 14px;border-radius:999px;border:1px solid #e2cccc">
       <div id="lista" class="lista-admin"><p class="vazio">Carregando...</p></div>
@@ -89,6 +90,8 @@
       <label for="f-desc">Descrição / tamanho / sabores</label>
       <textarea id="f-desc" placeholder="Ex: 80g · Pote 1L · Sabores: ..."></textarea>
 
+      <label class="check"><input id="f-esgotado" type="checkbox"> Esgotado (esconde do site e do cartaz)</label>
+
       <label>Foto</label>
       <input id="f-foto" type="file" accept="image/*">
       <div class="preview-img" id="f-preview">🍦</div>
@@ -98,6 +101,26 @@
         <button type="submit" id="f-salvar" class="btn">Salvar e publicar</button>
         <button type="button" id="f-cancelar" class="btn sec">Cancelar</button>
         <button type="button" id="f-excluir" class="btn perigo oculto">Excluir</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ======= Dados da loja (modal) ======= -->
+  <div id="modal-loja" class="modal-fundo">
+    <form id="form-loja" class="modal" autocomplete="off">
+      <h2>🏪 Dados da loja</h2>
+      <p class="ajuda" style="color:var(--suave);font-size:.85rem;margin:4px 0 0">Aparecem no rodapé do site. Com o WhatsApp preenchido, os clientes podem montar o pedido e enviar direto para esse número.</p>
+      <label for="l-whats">WhatsApp (com DDD)</label>
+      <input id="l-whats" type="text" inputmode="tel" placeholder="Ex: (51) 99999-9999">
+      <label for="l-end">Endereço</label>
+      <input id="l-end" type="text" placeholder="Rua, número – bairro, cidade">
+      <label for="l-hora">Horário</label>
+      <input id="l-hora" type="text" placeholder="Ex: Todos os dias, 10h às 22h">
+      <label for="l-insta">Instagram</label>
+      <input id="l-insta" type="text" autocapitalize="off" placeholder="@sorvetelli">
+      <div class="acoes">
+        <button type="submit" id="l-salvar" class="btn">Salvar e publicar</button>
+        <button type="button" id="l-cancelar" class="btn sec">Cancelar</button>
       </div>
     </form>
   </div>

@@ -23,9 +23,30 @@
 
   <main id="catalogo"><p class="vazio">Carregando...</p></main>
 
-  <footer class="rodape">imagens meramente ilustrativas, salvo erros de digitação<br><a href="cartaz.html" style="color:inherit">ver cartaz</a></footer>
+  <footer class="rodape">
+    <div id="loja-info" class="loja-info oculto"></div>
+    imagens meramente ilustrativas, salvo erros de digitação<br><a href="cartaz.html" style="color:inherit">ver cartaz</a>
+  </footer>
 
-  <a id="whats" class="btn-whats oculto" target="_blank" rel="noopener">💬 Pedir no WhatsApp</a>
+  <button id="barra-pedido" class="barra-pedido oculto">
+    <span>🛒 <span id="barra-resumo"></span></span><b>Ver pedido →</b>
+  </button>
+
+  <div id="sacola" class="modal-fundo">
+    <div class="modal sacola">
+      <div class="sacola-topo"><h2>Seu pedido</h2><button id="sacola-fechar" class="x" aria-label="Fechar">✕</button></div>
+      <div id="sacola-itens"></div>
+      <div id="sacola-total" class="sacola-total"></div>
+      <div class="entrega">
+        <label><input type="radio" name="entrega" value="Vou retirar na loja" checked> Retirar na loja</label>
+        <label><input type="radio" name="entrega" value="Quero entrega"> Entrega</label>
+      </div>
+      <input id="cli-nome" type="text" placeholder="Seu nome" autocomplete="name">
+      <textarea id="cli-obs" placeholder="Observação (endereço para entrega, sabores, troco...)"></textarea>
+      <button id="sacola-enviar" class="btn btn-whats-enviar">💬 Enviar pedido pelo WhatsApp</button>
+      <button id="sacola-limpar" class="link-limpar">Limpar pedido</button>
+    </div>
+  </div>
 
   <script src="js/app.js"></script>
 </body>
