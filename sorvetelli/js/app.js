@@ -32,7 +32,6 @@
   }
 
   function controleQtd(p) {
-    if (!whats) return "";
     const q = carrinho[p.id] || 0;
     return q
       ? `<div class="qtd"><button data-menos="${esc(p.id)}" aria-label="Tirar um">−</button><span>${q}</span><button data-mais="${esc(p.id)}" aria-label="Pôr mais um">＋</button></div>`
@@ -84,7 +83,7 @@
   function desenharBarra() {
     const { qtd, total, semPreco } = totais();
     const barra = $("barra-pedido");
-    if (!whats || !qtd) { barra.classList.add("oculto"); document.body.classList.remove("com-barra"); return; }
+    if (!qtd) { barra.classList.add("oculto"); document.body.classList.remove("com-barra"); return; }
     barra.classList.remove("oculto"); document.body.classList.add("com-barra");
     $("barra-resumo").textContent = `${qtd} ${qtd === 1 ? "item" : "itens"}` + (total ? ` · ${moeda(total)}${semPreco ? " +" : ""}` : "");
   }
@@ -121,6 +120,7 @@
     if (nome) msg += `\nNome: ${nome}`;
     if (obs) msg += `\nObs.: ${obs}`;
     try { localStorage.setItem("sorvetelli_cliente", nome); } catch { }
+    // Sem número cadastrado, o WhatsApp abre para escolher o contato
     window.open(`https://wa.me/${whats}?text=${encodeURIComponent(msg)}`, "_blank");
   }
 
