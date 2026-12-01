@@ -37,7 +37,7 @@
       <div class="info">
         <div class="nome">${esc(p.nome)}</div>
         ${p.descricao ? `<div class="desc">${esc(p.descricao)}</div>` : ""}
-        <div class="preco ${temPreco ? "" : "consulte"}">${temPreco ? moeda(p.preco) : "Consulte o preço"}</div>
+        <div class="preco ${temPreco ? "" : "consulte"}">${temPreco ? moeda(p.preco) : "Consulte"}</div>
       </div>
     </article>`;
   }
