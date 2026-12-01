@@ -15,39 +15,176 @@
     "Sorvetes"
   ],
   "produtos": [
-    { "id": "p01", "nome": "Picolé Três Chocolates", "categoria": "Picolé recheado", "descricao": "80g", "preco": null, "imagem": "" },
-    { "id": "p02", "nome": "Picolé Marbelle", "categoria": "Picolé recheado", "descricao": "80g", "preco": null, "imagem": "" },
-    { "id": "p03", "nome": "Picolé Blanco", "categoria": "Picolé recheado", "descricao": "80g", "preco": null, "imagem": "" },
-    { "id": "p04", "nome": "Picolé Amore Trufado", "categoria": "Picolé recheado", "descricao": "80g", "preco": null, "imagem": "" },
-
-    { "id": "p05", "nome": "Beijinho", "categoria": "Picolé com cobertura", "descricao": "", "preco": null, "imagem": "" },
-    { "id": "p06", "nome": "Gigio", "categoria": "Picolé com cobertura", "descricao": "", "preco": null, "imagem": "" },
-    { "id": "p07", "nome": "Tentação", "categoria": "Picolé com cobertura", "descricao": "", "preco": null, "imagem": "" },
-    { "id": "p08", "nome": "Skimo", "categoria": "Picolé com cobertura", "descricao": "", "preco": null, "imagem": "" },
-
-    { "id": "p09", "nome": "Mega Açaí 1L", "categoria": "Açaí", "descricao": "Pote 1 litro", "preco": null, "imagem": "" },
-    { "id": "p10", "nome": "Mega Açaí 200ml", "categoria": "Açaí", "descricao": "Pote 200ml", "preco": null, "imagem": "" },
-    { "id": "p11", "nome": "Picolé de Açaí com Banana", "categoria": "Açaí", "descricao": "70g", "preco": null, "imagem": "" },
-
-    { "id": "p12", "nome": "Lápis de Morango", "categoria": "Picolé pinta língua", "descricao": "35g", "preco": null, "imagem": "" },
-    { "id": "p13", "nome": "Lápis de Chocolate", "categoria": "Picolé pinta língua", "descricao": "35g", "preco": null, "imagem": "" },
-
-    { "id": "p14", "nome": "Picolé de Fruta", "categoria": "Picolé de fruta", "descricao": "Uva, morango, limão, maracujá e outros sabores", "preco": null, "imagem": "" },
-
-    { "id": "p15", "nome": "Picolé de Coco", "categoria": "Picolé de creme", "descricao": "", "preco": null, "imagem": "" },
-    { "id": "p16", "nome": "Picolé de Chocolate", "categoria": "Picolé de creme", "descricao": "", "preco": null, "imagem": "" },
-    { "id": "p17", "nome": "Picolé de Morango", "categoria": "Picolé de creme", "descricao": "", "preco": null, "imagem": "" },
-    { "id": "p18", "nome": "Picolé de Milho", "categoria": "Picolé de creme", "descricao": "", "preco": null, "imagem": "" },
-    { "id": "p19", "nome": "Picolé de Leite Condensado", "categoria": "Picolé de creme", "descricao": "", "preco": null, "imagem": "" },
-
-    { "id": "p20", "nome": "Paleta Três Chocolates", "categoria": "Paleta mexicana", "descricao": "", "preco": null, "imagem": "" },
-    { "id": "p21", "nome": "Paleta Paçoca Cremosa", "categoria": "Paleta mexicana", "descricao": "", "preco": null, "imagem": "" },
-    { "id": "p22", "nome": "Paleta Ninho com Avelã", "categoria": "Paleta mexicana", "descricao": "", "preco": null, "imagem": "" },
-
-    { "id": "p23", "nome": "Sorvete 1L", "categoria": "Sorvetes", "descricao": "Napolitano, Twister, Casadinho, Abacaxi/Uva, Chocolate, Morango, Creme, Leite condensado", "preco": null, "imagem": "" },
-    { "id": "p24", "nome": "Sorvete 1,5L", "categoria": "Sorvetes", "descricao": "Napolitano, Twister, Casadinho, Abacaxi/Uva, Chocolate, Morango, Creme, Leite condensado", "preco": null, "imagem": "" },
-    { "id": "p25", "nome": "Sorvete 1,8L", "categoria": "Sorvetes", "descricao": "Napolitano, Twister, Casadinho, Abacaxi/Uva, Chocolate, Morango, Creme, Leite condensado", "preco": null, "imagem": "" },
-    { "id": "p26", "nome": "Clássicos 1L", "categoria": "Sorvetes", "descricao": "Flocos, Brigadeiro, Creme twister, Iogurte com morango, Coco caramelizado, Sundae blend", "preco": null, "imagem": "" },
-    { "id": "p27", "nome": "Premium 1,5L", "categoria": "Sorvetes", "descricao": "Ninho trufado, Chocolate trufado, Abacaxi ao vinho, Morango com Nutella, Torta alemã, Marta Rocha", "preco": null, "imagem": "" }
+    {
+      "id": "p01",
+      "nome": "Picolé Três Chocolates",
+      "categoria": "Picolé recheado",
+      "descricao": "80g",
+      "preco": null,
+      "imagem": "img/produtos/tres-chocolates.webp",
+      "cartaz": "picoles"
+    },
+    {
+      "id": "p02",
+      "nome": "Picolé Marbelle",
+      "categoria": "Picolé recheado",
+      "descricao": "80g",
+      "preco": null,
+      "imagem": "img/produtos/marbelle.webp",
+      "cartaz": "picoles"
+    },
+    {
+      "id": "p03",
+      "nome": "Picolé Blanco",
+      "categoria": "Picolé recheado",
+      "descricao": "80g",
+      "preco": null,
+      "imagem": "img/produtos/blanco.webp",
+      "cartaz": "picoles"
+    },
+    {
+      "id": "p04",
+      "nome": "Picolé Amore Trufado",
+      "categoria": "Picolé recheado",
+      "descricao": "80g",
+      "preco": null,
+      "imagem": "img/produtos/amore.webp",
+      "cartaz": "picoles"
+    },
+    {
+      "id": "p05",
+      "nome": "Picolé com Cobertura",
+      "categoria": "Picolé com cobertura",
+      "descricao": "Beijinho, Gigio, Tentação, Skimo",
+      "preco": null,
+      "imagem": "img/produtos/cobertura.webp",
+      "cartaz": "picoles"
+    },
+    {
+      "id": "p09",
+      "nome": "Mega Açaí 1L",
+      "categoria": "Açaí",
+      "descricao": "Pote 1 litro",
+      "preco": null,
+      "imagem": "img/produtos/acai-1l.webp",
+      "cartaz": "potes"
+    },
+    {
+      "id": "p10",
+      "nome": "Mega Açaí 200ml",
+      "categoria": "Açaí",
+      "descricao": "Pote 200ml",
+      "preco": null,
+      "imagem": "img/produtos/acai-200ml.webp",
+      "cartaz": "potes"
+    },
+    {
+      "id": "p11",
+      "nome": "Picolé de Açaí com Banana",
+      "categoria": "Açaí",
+      "descricao": "70g",
+      "preco": null,
+      "imagem": "img/produtos/picole-acai.webp",
+      "cartaz": "picoles"
+    },
+    {
+      "id": "p12",
+      "nome": "Picolé Pinta Língua",
+      "categoria": "Picolé pinta língua",
+      "descricao": "35g · Morango, Chocolate e outros",
+      "preco": null,
+      "imagem": "img/produtos/pinta-lingua.webp",
+      "cartaz": "picoles"
+    },
+    {
+      "id": "p14",
+      "nome": "Picolé de Fruta",
+      "categoria": "Picolé de fruta",
+      "descricao": "Uva, morango, limão, maracujá e outros",
+      "preco": null,
+      "imagem": "img/produtos/fruta.webp",
+      "cartaz": "picoles"
+    },
+    {
+      "id": "p15",
+      "nome": "Picolé de Creme",
+      "categoria": "Picolé de creme",
+      "descricao": "Coco, Chocolate, Morango, Milho, Leite condensado",
+      "preco": null,
+      "imagem": "img/produtos/creme.webp",
+      "cartaz": "picoles"
+    },
+    {
+      "id": "p20",
+      "nome": "Paleta Três Chocolates",
+      "categoria": "Paleta mexicana",
+      "descricao": "",
+      "preco": null,
+      "imagem": "img/produtos/paleta-tres-chocolates.webp",
+      "cartaz": "picoles"
+    },
+    {
+      "id": "p21",
+      "nome": "Paleta Paçoca Cremosa",
+      "categoria": "Paleta mexicana",
+      "descricao": "",
+      "preco": null,
+      "imagem": "img/produtos/paleta-pacoca.webp",
+      "cartaz": "picoles"
+    },
+    {
+      "id": "p22",
+      "nome": "Paleta Ninho com Avelã",
+      "categoria": "Paleta mexicana",
+      "descricao": "",
+      "preco": null,
+      "imagem": "img/produtos/paleta-ninho.webp",
+      "cartaz": "picoles"
+    },
+    {
+      "id": "p23",
+      "nome": "Sorvete 1L",
+      "categoria": "Sorvetes",
+      "descricao": "Napolitano, Twister, Casadinho, Abacaxi/Uva, Chocolate, Morango, Creme, Leite condensado",
+      "preco": null,
+      "imagem": "img/produtos/massa.webp",
+      "cartaz": "potes"
+    },
+    {
+      "id": "p24",
+      "nome": "Sorvete 1,5L",
+      "categoria": "Sorvetes",
+      "descricao": "Napolitano, Twister, Casadinho, Abacaxi/Uva, Chocolate, Morango, Creme, Leite condensado",
+      "preco": null,
+      "imagem": "img/produtos/massa.webp",
+      "cartaz": "potes"
+    },
+    {
+      "id": "p25",
+      "nome": "Sorvete 1,8L",
+      "categoria": "Sorvetes",
+      "descricao": "Napolitano, Twister, Casadinho, Abacaxi/Uva, Chocolate, Morango, Creme, Leite condensado",
+      "preco": null,
+      "imagem": "img/produtos/massa.webp",
+      "cartaz": "potes"
+    },
+    {
+      "id": "p26",
+      "nome": "Clássicos 1L",
+      "categoria": "Sorvetes",
+      "descricao": "Flocos, Brigadeiro, Creme twister, Iogurte com morango, Coco caramelizado, Sundae blend",
+      "preco": null,
+      "imagem": "img/produtos/classicos.webp",
+      "cartaz": "potes"
+    },
+    {
+      "id": "p27",
+      "nome": "Premium 1,5L",
+      "categoria": "Sorvetes",
+      "descricao": "Ninho trufado, Chocolate trufado, Abacaxi ao vinho, Morango com Nutella, Torta alemã, Marta Rocha",
+      "preco": null,
+      "imagem": "img/produtos/premium.webp",
+      "cartaz": "potes"
+    }
   ]
 }

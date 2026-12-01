@@ -12,7 +12,8 @@
 <body>
   <div class="barra-admin">
     <h1>🍦 Sorvetelli · Admin</h1>
-    <a href="./" target="_blank">Ver site ↗</a>
+    <a href="./" target="_blank">Site ↗</a>
+    <a href="cartaz.html" target="_blank">Cartaz ↗</a>
     <button id="sair" class="oculto">Sair</button>
   </div>
 
@@ -77,6 +78,13 @@
           <input id="f-preco" type="text" inputmode="decimal" placeholder="Ex: 12,90 (vazio = consulte)">
         </div>
       </div>
+
+      <label for="f-cartaz">Linha no cartaz</label>
+      <select id="f-cartaz">
+        <option value="picoles">🍦 Picolés</option>
+        <option value="potes">🍨 Potes</option>
+        <option value="">Não mostrar no cartaz</option>
+      </select>
 
       <label for="f-desc">Descrição / tamanho / sabores</label>
       <textarea id="f-desc" placeholder="Ex: 80g · Pote 1L · Sabores: ..."></textarea>

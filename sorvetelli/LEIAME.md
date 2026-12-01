@@ -1,6 +1,7 @@
 # Sorvetelli – Catálogo
 
 - Catálogo público: `index.html` (lê `produtos.json`)
+- Cartaz deitado (16:9) para freezer/TV ou impressão A3: `cartaz.html` (modo TV que se atualiza sozinho: `cartaz.html?tv`)
 - Administração: `admin.html` – adicionar, editar e excluir produtos, com foto e preço.
   Cada alteração é gravada direto neste repositório pela API do GitHub; o site atualiza em ~1 minuto.
 

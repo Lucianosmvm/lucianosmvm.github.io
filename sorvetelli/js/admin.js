@@ -182,6 +182,7 @@
     $("f-cat").value = p?.categoria || "";
     $("f-preco").value = p?.preco != null ? String(p.preco).replace(".", ",") : "";
     $("f-desc").value = p?.descricao || "";
+    $("f-cartaz").value = p ? (p.cartaz ?? "picoles") : "picoles";
     $("f-foto").value = "";
     mostrarPreview(p?.imagem ? urlImagem(p) : null);
     $("f-excluir").classList.toggle("oculto", !p);
@@ -239,7 +240,7 @@
         await enviarImagem(imagem, fotoNova.split(",")[1]);
       }
 
-      const prod = { id, nome, categoria, descricao, preco, imagem };
+      const prod = { id, nome, categoria, descricao, preco, imagem, cartaz: $("f-cartaz").value };
       await salvarDados(d => {
         const i = d.produtos.findIndex(p => p.id === id);
         if (i >= 0) d.produtos[i] = prod; else d.produtos.push(prod);
