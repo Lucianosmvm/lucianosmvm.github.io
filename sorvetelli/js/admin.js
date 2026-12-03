@@ -287,6 +287,10 @@
     const l = dados.loja || {};
     $("l-whats").value = l.whatsapp || ""; $("l-end").value = l.endereco || "";
     $("l-hora").value = l.horario || ""; $("l-insta").value = l.instagram || "";
+    const px = (dados.loja || {}).pix || {};
+    $("px-tipo").value = px.tipo || "celular"; $("px-chave").value = px.chave || "";
+    $("px-nome").value = px.nome || ""; $("px-cidade").value = px.cidade || "";
+    $("px-teste").classList.add("oculto");
     $("modal-loja").classList.add("aberto");
   };
   const fecharLoja = () => $("modal-loja").classList.remove("aberto");
@@ -297,14 +301,35 @@
     const w = $("l-whats").value.trim();
     const dig = w.replace(/\D/g, "");
     if (w && (dig.length < 10 || dig.length > 13)) return aviso("WhatsApp inválido. Use DDD + número, ex: (51) 99999-9999", true);
+    const pixNovo = { tipo: $("px-tipo").value, chave: $("px-chave").value.trim(), nome: $("px-nome").value.trim(), cidade: $("px-cidade").value.trim() };
+    if (pixNovo.chave) {
+      const erroPix = Pix.validarChave(pixNovo.chave, pixNovo.tipo);
+      if (erroPix) return aviso("Pix: " + erroPix, true);
+      if (!pixNovo.nome || !pixNovo.cidade) return aviso("Pix: preencha o nome do recebedor e a cidade.", true);
+    }
     const b = $("l-salvar"); b.disabled = true; b.textContent = "Publicando...";
     try {
       await salvarDados(d => {
-        d.loja = { ...(d.loja || {}), whatsapp: w, endereco: $("l-end").value.trim(), horario: $("l-hora").value.trim(), instagram: $("l-insta").value.trim() };
+        d.loja = { ...(d.loja || {}), whatsapp: w, endereco: $("l-end").value.trim(), horario: $("l-hora").value.trim(), instagram: $("l-insta").value.trim(),
+          pix: pixNovo.chave ? { ...pixNovo, chave: Pix.normalizarChave(pixNovo.chave, pixNovo.tipo) } : null };
       }, "Atualiza dados da loja");
       fecharLoja(); aviso("Publicado ✔ O site atualiza em ~1 minuto");
     } catch (err) { aviso("Erro: " + err.message, true); }
     b.disabled = false; b.textContent = "Salvar e publicar";
+  };
+
+
+  // Gera um Pix de R$ 0,01 para o lojista conferir se a chave está certa
+  $("px-testar").onclick = () => {
+    const t = { tipo: $("px-tipo").value, chave: $("px-chave").value.trim(), nome: $("px-nome").value.trim(), cidade: $("px-cidade").value.trim() };
+    const erro = Pix.validarChave(t.chave, t.tipo) || (!t.nome || !t.cidade ? "Preencha o nome do recebedor e a cidade." : "");
+    if (erro) return aviso("Pix: " + erro, true);
+    const cod = Pix.payload({ ...t, valor: 0.01, txid: "TESTE", descricao: "Teste" });
+    const q = qrcode(0, "M"); q.addData(cod); q.make();
+    $("px-teste").innerHTML = `<div style="width:180px;margin:0 auto">${q.createSvgTag({ cellSize: 4, margin: 2, scalable: true })}</div>
+      <p class="ajuda" style="color:var(--suave);font-size:.82rem">Pague R$ 0,01 com outro celular ou conta. Se aparecer o nome certo e o dinheiro cair, está tudo ok.</p>
+      <textarea readonly rows="3" style="width:100%;font-size:.7rem;font-family:monospace">${cod}</textarea>`;
+    $("px-teste").classList.remove("oculto");
   };
 
   // ---------- avisos ----------

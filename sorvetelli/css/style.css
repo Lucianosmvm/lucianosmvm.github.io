@@ -185,3 +185,19 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--vermelho
 .selo{display:inline-block;background:#2b1a1a;color:#fff;font-size:.65rem;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle;letter-spacing:.04em}
 .check{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:600}
 .check input{width:20px;height:20px}
+
+/* ---------- Pix ---------- */
+.pagamento{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:#f4f6f5}
+.pagamento b{width:100%;font-size:.85rem}
+.pagamento label{display:flex;align-items:center;gap:6px;font-weight:600;margin:0}
+.tela-pix{text-align:center}
+.tela-pix .sacola-topo{text-align:left}
+.pix-valor{font-size:2rem;font-weight:800;margin-top:6px;color:#0a7d5a}
+.pix-pedido{color:#666;font-size:.9rem}
+.pix-qr{width:230px;max-width:70vw;margin:12px auto;padding:10px;background:#fff;border:1px solid #e3e3e3;border-radius:14px}
+.pix-qr svg{width:100%;height:auto;display:block}
+.pix-dica{font-size:.85rem;color:#555;margin:6px 0}
+.pix-copia{width:100%;font-family:ui-monospace,monospace;font-size:.72rem;padding:8px;border:1px dashed #bbb;border-radius:10px;background:#fafafa;resize:none;word-break:break-all}
+.btn.pix-btn{width:100%;margin-top:8px}
+.pix-recebedor{font-size:.8rem;color:#777;margin:8px 0 0}
+.sacola textarea.pix-copia{font-size:.7rem;min-height:0;margin-top:4px}

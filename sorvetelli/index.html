@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="img/icone.png">
 <link rel="apple-touch-icon" href="img/icone.png">
-<link rel="stylesheet" href="css/style.css?v=202612011526">
+<link rel="stylesheet" href="css/style.css?v=202612031200">
 </head>
 <body>
   <header class="topo">
@@ -34,6 +34,7 @@
 
   <div id="sacola" class="modal-fundo">
     <div class="modal sacola">
+      <div id="tela-pedido">
       <div class="sacola-topo"><h2>Seu pedido</h2><button id="sacola-fechar" class="x" aria-label="Fechar">✕</button></div>
       <div id="sacola-itens"></div>
       <div id="sacola-total" class="sacola-total"></div>
@@ -41,13 +42,34 @@
         <label><input type="radio" name="entrega" value="Vou retirar na loja" checked> Retirar na loja</label>
         <label><input type="radio" name="entrega" value="Quero entrega"> Entrega</label>
       </div>
+      <div id="pagamento" class="pagamento oculto">
+        <b>Pagamento</b>
+        <label><input type="radio" name="pag" value="pix" checked> 💠 Pix agora</label>
+        <label><input type="radio" name="pag" value="local"> Pagar na retirada / entrega</label>
+      </div>
       <input id="cli-nome" type="text" placeholder="Seu nome" autocomplete="name">
       <textarea id="cli-obs" placeholder="Observação (endereço para entrega, sabores, troco...)"></textarea>
       <button id="sacola-enviar" class="btn btn-whats-enviar">💬 Enviar pedido pelo WhatsApp</button>
       <button id="sacola-limpar" class="link-limpar">Limpar pedido</button>
+      </div>
+
+      <div id="tela-pix" class="tela-pix oculto">
+        <div class="sacola-topo"><h2>💠 Pague com Pix</h2><button id="pix-fechar" class="x" aria-label="Fechar">✕</button></div>
+        <div class="pix-valor" id="pix-valor"></div>
+        <div class="pix-pedido">Pedido <b id="pix-codigo"></b></div>
+        <div class="pix-qr" id="pix-qr"></div>
+        <p class="pix-dica">Abra o app do seu banco, escolha <b>Pix → Ler QR Code</b> ou use o <b>Pix copia e cola</b>:</p>
+        <textarea id="pix-copia" class="pix-copia" readonly rows="3"></textarea>
+        <button id="pix-copiar" class="btn sec pix-btn">📋 Copiar código Pix</button>
+        <p class="pix-recebedor" id="pix-recebedor"></p>
+        <button id="pix-paguei" class="btn btn-whats-enviar">✅ Já paguei – enviar pedido no WhatsApp</button>
+        <button id="pix-voltar" class="link-limpar">← Voltar ao pedido</button>
+      </div>
     </div>
   </div>
 
-  <script src="js/app.js?v=202612011526"></script>
+  <script src="js/qrcode.js?v=2"></script>
+  <script src="js/pix.js?v=2"></script>
+  <script src="js/app.js?v=202612031200"></script>
 </body>
 </html>

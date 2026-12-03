@@ -97,6 +97,7 @@
         <div class="qtd"><button data-menos="${esc(p.id)}">−</button><span>${q}</span><button data-mais="${esc(p.id)}">＋</button></div>
       </div>`).join("");
     $("sacola-total").innerHTML = total ? `Total: <b>${moeda(total)}</b>${semPreco ? "<small> + itens a consultar</small>" : ""}` : "<small>Valores a confirmar pela loja</small>";
+    atualizarPagamento();
   }
   function abrirSacola() { desenharSacola(); $("sacola").classList.add("aberto"); }
   function fecharSacola() { $("sacola").classList.remove("aberto"); }
@@ -108,14 +109,17 @@
     if ($("sacola").classList.contains("aberto")) desenharSacola();
   }
 
-  function enviarPedido() {
+  function enviarPedido(pix) {
     const { itens, total, semPreco } = totais();
     if (!itens.length) return;
     const nome = $("cli-nome").value.trim(), obs = $("cli-obs").value.trim();
     const entrega = document.querySelector('input[name="entrega"]:checked')?.value || "";
     let msg = `Olá! Quero fazer um pedido na ${dados.loja?.nome || "Sorvetelli"} 🍦\n\n`;
+    if (pix) msg += `*Pedido #${pix.codigo}*\n`;
     msg += itens.map(({ p, q }) => `• ${q}x ${p.nome}` + (temPreco(p) ? ` (${moeda(p.preco * q)})` : "")).join("\n");
     if (total) msg += `\n\n*Total: ${moeda(total)}*${semPreco ? " + itens a consultar" : ""}`;
+    if (pix) msg += `\n💠 Pagamento: Pix de ${moeda(total)} – já paguei, envio o comprovante`;
+    else if (pixDisponivel()) msg += `\nPagamento: na retirada / entrega`;
     if (entrega) msg += `\n${entrega}`;
     if (nome) msg += `\nNome: ${nome}`;
     if (obs) msg += `\nObs.: ${obs}`;
@@ -137,6 +141,39 @@
     $("loja-info").classList.toggle("oculto", !partes.length);
   }
 
+
+  // ---------- Pix (QR Code estático com valor; sem custo e sem servidor) ----------
+  let codigoPedido = "";
+  const pixLoja = () => (dados.loja || {}).pix;
+  function pixDisponivel() {
+    const { total, semPreco } = totais();
+    return !!(window.Pix && Pix.configurado(pixLoja()) && total > 0 && !semPreco);
+  }
+  function atualizarPagamento() {
+    const ok = pixDisponivel();
+    $("pagamento").classList.toggle("oculto", !ok);
+    const pag = document.querySelector('input[name="pag"]:checked')?.value;
+    $("sacola-enviar").textContent = ok && pag === "pix" ? "💠 Pagar com Pix" : "💬 Enviar pedido pelo WhatsApp";
+  }
+  function mostrarTela(t) {
+    $("tela-pedido").classList.toggle("oculto", t !== "pedido");
+    $("tela-pix").classList.toggle("oculto", t !== "pix");
+  }
+  function abrirPix() {
+    const { total } = totais(), px = pixLoja();
+    const letras = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    codigoPedido = Array.from({ length: 5 }, () => letras[Math.floor(Math.random() * letras.length)]).join("");
+    const codigo = Pix.payload({ chave: px.chave, tipo: px.tipo, nome: px.nome, cidade: px.cidade, valor: total, txid: "PED" + codigoPedido, descricao: "Pedido " + codigoPedido });
+    $("pix-valor").textContent = moeda(total);
+    $("pix-codigo").textContent = "#" + codigoPedido;
+    $("pix-copia").value = codigo;
+    $("pix-recebedor").textContent = "Recebedor: " + px.nome;
+    const q = qrcode(0, "M"); q.addData(codigo); q.make();
+    $("pix-qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+    mostrarTela("pix");
+    $("sacola").querySelector(".modal").scrollTop = 0;
+  }
+
   // ---------- eventos ----------
   document.addEventListener("click", e => {
     const mais = e.target.closest("[data-mais]"), menos = e.target.closest("[data-menos]");
@@ -153,7 +190,22 @@
   $("sacola").onclick = e => { if (e.target === $("sacola")) fecharSacola(); };
   $("sacola-fechar").onclick = fecharSacola;
   $("sacola-limpar").onclick = () => { if (confirm("Limpar o pedido?")) { carrinho = {}; guardar(); fecharSacola(); desenhar(); } };
-  $("sacola-enviar").onclick = enviarPedido;
+  $("sacola-enviar").onclick = () => {
+    const pag = document.querySelector('input[name="pag"]:checked')?.value;
+    if (pixDisponivel() && pag === "pix") abrirPix(); else enviarPedido(null);
+  };
+  $("barra-pedido").addEventListener("click", () => mostrarTela("pedido"));
+  $("pagamento").addEventListener("change", atualizarPagamento);
+  $("pix-voltar").onclick = () => mostrarTela("pedido");
+  $("pix-fechar").onclick = () => { $("sacola").classList.remove("aberto"); mostrarTela("pedido"); };
+  $("pix-paguei").onclick = () => enviarPedido({ codigo: codigoPedido });
+  $("pix-copiar").onclick = () => {
+    const t = $("pix-copia").value;
+    const ok = () => { $("pix-copiar").textContent = "✔ Código copiado!"; setTimeout(() => $("pix-copiar").textContent = "📋 Copiar código Pix", 2500); };
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(ok).catch(() => {
+      $("pix-copia").select(); try { document.execCommand("copy"); ok(); } catch { }
+    });
+  };
   try { $("cli-nome").value = localStorage.getItem("sorvetelli_cliente") || ""; } catch { }
 
   // "?v=" evita que o navegador mostre uma versão antiga depois de uma atualização

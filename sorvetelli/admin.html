@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>Sorvetelli – Administração</title>
 <link rel="icon" href="img/icone.png">
-<link rel="stylesheet" href="css/style.css?v=202612011526">
+<link rel="stylesheet" href="css/style.css?v=202612031200">
 </head>
 <body>
   <div class="barra-admin">
@@ -118,6 +118,24 @@
       <input id="l-hora" type="text" placeholder="Ex: Todos os dias, 10h às 22h">
       <label for="l-insta">Instagram</label>
       <input id="l-insta" type="text" autocapitalize="off" placeholder="@sorvetelli">
+      <h3 style="margin:20px 0 0">💠 Pix</h3>
+      <p class="ajuda" style="color:var(--suave);font-size:.85rem;margin:4px 0 0">O cliente paga pelo QR Code já com o valor do pedido. O dinheiro cai direto na sua conta, sem taxa do app. Confira o recebimento no app do banco antes de entregar.</p>
+      <label for="px-tipo">Tipo de chave Pix</label>
+      <select id="px-tipo">
+        <option value="celular">Celular</option>
+        <option value="cpf">CPF</option>
+        <option value="cnpj">CNPJ</option>
+        <option value="email">E-mail</option>
+        <option value="aleatoria">Chave aleatória</option>
+      </select>
+      <label for="px-chave">Chave Pix</label>
+      <input id="px-chave" type="text" autocapitalize="off" placeholder="Deixe vazio para não usar Pix">
+      <div class="linha">
+        <div><label for="px-nome">Nome do recebedor</label><input id="px-nome" type="text" placeholder="Como aparece no banco"></div>
+        <div><label for="px-cidade">Cidade</label><input id="px-cidade" type="text" placeholder="Ex: Porto Alegre"></div>
+      </div>
+      <button type="button" id="px-testar" class="btn sec" style="margin-top:12px;padding:9px 14px;font-size:.9rem">🧪 Gerar Pix de teste (R$ 0,01)</button>
+      <div id="px-teste" class="oculto" style="margin-top:10px;text-align:center"></div>
       <div class="acoes">
         <button type="submit" id="l-salvar" class="btn">Salvar e publicar</button>
         <button type="button" id="l-cancelar" class="btn sec">Cancelar</button>
@@ -127,6 +145,8 @@
 
   <div id="aviso" class="aviso"></div>
 
-  <script src="js/admin.js?v=202612011526"></script>
+  <script src="js/qrcode.js?v=202612031200"></script>
+  <script src="js/pix.js?v=202612031200"></script>
+  <script src="js/admin.js?v=202612031200"></script>
 </body>
 </html>
